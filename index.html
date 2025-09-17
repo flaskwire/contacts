@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Guest Mode Contacts Exposure via FaceTime Dialog</title>
+  </head>
+  <body>
+    <h1>Guest Mode: Contact Exposure via FaceTime Suggestion Dialog</h1>
+
+    <p>
+      Test this page in <strong>Guest Mode</strong> on Apple Vision Pro, with
+      only Safari shared.
+    </p>
+
+    <h3>Expected Blocked Flow</h3>
+    <p>
+      <a href="sms:+14048607545">Send SMS (trigger message app)</a><br />
+      <small>This link is correctly blocked by TCC in Guest Mode.</small>
+    </p>
+
+    <h3>Bypass Flow (Bug)</h3>
+    <p>
+      <a href="tel:+14048607545">Call (trigger call dialog)</a><br />
+      <small
+        >Click this link and then select <strong>Message</strong> in the
+        FaceTime dialog. The Messages UI opens, and tapping the
+        <strong>"+"</strong> button exposes all contacts.</small
+      >
+    </p>
+
+    <p>
+      <strong>Expected Behavior:</strong> Contacts should not be accessible in
+      Guest Mode unless explicitly shared.
+    </p>
+    <p>
+      <strong>Actual Behavior:</strong> Full contact list is exposed via the
+      FaceTime dialog path.
+    </p>
+  </body>
+</html>
+
